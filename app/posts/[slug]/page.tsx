@@ -212,7 +212,7 @@ export default async function ArticlePage({ params }: Props) {
 
       {/* FAQs — visible answers match the FAQPage schema above, 1:1. */}
       {post.faqs.length > 0 && (
-        <section className="mt-14">
+        <section className="mt-14" id="faqs">
           <h2 className="font-display text-2xl font-semibold text-stone-900 sm:text-3xl">
             Frequently Asked Questions
           </h2>
