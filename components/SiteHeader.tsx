@@ -1,12 +1,25 @@
 import Link from "next/link";
+import HeaderSearch, { type SearchItem } from "@/components/HeaderSearch";
 import { PINTEREST_URL, SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 
-/** Site header: brand + main navigation. Sticky, shown on every page. */
-export default function SiteHeader() {
+/** Top category links shown in the header (each filters /posts). */
+const HEADER_CATEGORIES = ["Room Decor", "Christmas", "DIY Crafts"];
+
+/**
+ * Site header: brand + search + main navigation. Sticky, shown on
+ * every page. On mobile it collapses to logo + search icon + Pinterest
+ * button; the navigation links and search input appear from the
+ * medium breakpoint up.
+ */
+export default function SiteHeader({
+  searchItems,
+}: {
+  searchItems: SearchItem[];
+}) {
   return (
     <header className="sticky top-0 z-50 border-b border-amber-900/10 bg-cream/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 sm:py-4">
-        <Link href="/" className="flex flex-col leading-tight">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:py-4">
+        <Link href="/" className="flex shrink-0 flex-col leading-tight">
           <span className="font-display text-2xl font-semibold tracking-tight text-terracotta sm:text-3xl">
             {SITE_NAME}
           </span>
@@ -14,27 +27,41 @@ export default function SiteHeader() {
             {SITE_TAGLINE}
           </span>
         </Link>
-        <nav
-          aria-label="Main navigation"
-          className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-semibold text-stone-700"
-        >
-          <Link href="/" className="hover:text-terracotta">
-            Home
-          </Link>
-          <Link href="/posts" className="hover:text-terracotta">
-            All Ideas
-          </Link>
-          <Link href="/about" className="hover:text-terracotta">
-            About
-          </Link>
-          <Link href="/contact" className="hover:text-terracotta">
-            Contact
-          </Link>
+        <div className="flex min-w-0 flex-1 items-center justify-end gap-2 sm:gap-3">
+          <HeaderSearch items={searchItems} />
+          <nav
+            aria-label="Main navigation"
+            className="hidden items-center gap-x-5 text-sm font-semibold text-stone-700 lg:flex"
+          >
+            <Link href="/" className="hover:text-terracotta">
+              Home
+            </Link>
+            <Link href="/posts" className="hover:text-terracotta">
+              All Ideas
+            </Link>
+            {HEADER_CATEGORIES.map((category) => (
+              <Link
+                key={category}
+                href={`/posts?category=${encodeURIComponent(
+                  category === "Christmas" ? "Christmas Decor" : category,
+                )}`}
+                className="hover:text-terracotta"
+              >
+                {category}
+              </Link>
+            ))}
+            <Link href="/about" className="hover:text-terracotta">
+              About
+            </Link>
+            <Link href="/contact" className="hover:text-terracotta">
+              Contact
+            </Link>
+          </nav>
           <a
             href={PINTEREST_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full bg-terracotta px-3.5 py-1.5 text-white shadow-sm transition-colors hover:bg-terracotta-dark"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-terracotta px-3.5 py-1.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-terracotta-dark"
           >
             <svg
               aria-hidden="true"
@@ -45,7 +72,7 @@ export default function SiteHeader() {
             </svg>
             Pinterest
           </a>
-        </nav>
+        </div>
       </div>
     </header>
   );
