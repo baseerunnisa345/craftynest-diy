@@ -4,7 +4,7 @@ import { PINTEREST_URL, PINTEREST_USERNAME } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact | DIY Crafts & Home Decor Ideas",
   description:
-    "The best way to reach CraftyNest is on Pinterest at @ezraashere223. Find out how to get in touch about an idea or a question.",
+    "The best way to reach CraftyNest is on Pinterest at @craftynest03. Find out how to get in touch about an idea or a question.",
 };
 
 /** Contact page — the only way to reach CraftyNest is Pinterest. */
