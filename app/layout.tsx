@@ -3,6 +3,7 @@ import { Fraunces, Nunito_Sans } from "next/font/google";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import { getAllPosts } from "@/lib/posts";
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
 /** Elegant serif for headings — self-hosted by next/font, no layout shift. */
@@ -57,6 +58,12 @@ function websiteJsonLd() {
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  // Minimal article data for the header search (client-side filter).
+  const searchItems = getAllPosts().map((post) => ({
+    slug: post.slug,
+    title: post.title,
+    category: post.category,
+  }));
   return (
     <html
       lang="en"
@@ -69,7 +76,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             __html: JSON.stringify(websiteJsonLd()),
           }}
         />
-        <SiteHeader />
+        <SiteHeader searchItems={searchItems} />
         <main className="w-full flex-1">{children}</main>
         <SiteFooter />
       </body>
