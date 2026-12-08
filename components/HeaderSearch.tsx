@@ -109,8 +109,9 @@ export default function HeaderSearch({ items }: { items: SearchItem[] }) {
 
   return (
     <>
-      {/* Desktop / tablet search in the header bar. */}
-      <div className="hidden w-full max-w-xs md:block">
+      {/* Desktop / tablet search in the header bar — narrower than
+          before so the top row has room to breathe. */}
+      <div className="hidden w-full max-w-[220px] md:block lg:max-w-xs">
         {searchBox("header-search-desktop")}
       </div>
       {/* Mobile: magnifier button + full-width row below the bar. */}
