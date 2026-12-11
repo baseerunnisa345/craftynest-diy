@@ -14,6 +14,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  /* Image Optimization is OFF: Vercel's Hobby-plan optimization quota
+     ran out (2026-12-11, OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED),
+     which broke images wherever a visitor's browser requested an
+     uncached size. Article images are already sized and compressed
+     at source (768px, under ~100 KB), so serving them as-is is fine
+     and removes the quota dependency entirely. */
+  images: {
+    unoptimized: true,
+  },
 };
 
 export default nextConfig;
