@@ -78,7 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         <SiteHeader searchItems={searchItems} />
         <main className="w-full flex-1">{children}</main>
-        <SiteFooter />
+        <SiteFooter />         {/* AdSense (diy.bilalmania.com only) */}         <script           dangerouslySetInnerHTML={{             __html: `(function(){if(location.hostname!=="diy.bilalmania.com")return;var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5314498336592071";document.head.appendChild(s);var ins=document.createElement("ins");ins.className="adsbygoogle";ins.style.display="block";ins.setAttribute("data-ad-client","ca-pub-5314498336592071");ins.setAttribute("data-ad-slot","8558081099");ins.setAttribute("data-ad-format","auto");ins.setAttribute("data-full-width-responsive","true");var f=document.querySelector("footer");if(f&&f.parentNode)f.parentNode.insertBefore(ins,f);else document.body.appendChild(ins);(window.adsbygoogle=window.adsbygoogle||[]).push({});})();`,           }}         />
       </body>
     </html>
   );
