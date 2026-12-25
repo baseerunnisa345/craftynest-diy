@@ -112,7 +112,7 @@ const FAQ_PICKS: { slug: string; question: string }[] = [
 ];
 
 /**
- * "Every list, at a glance" — all 20 lists, grouped by hand, each
+ * "Every list, at a glance" — every list, grouped by hand, each
  * appearing exactly once. Group counts are computed from the resolved
  * posts, never hard-coded.
  */
@@ -129,6 +129,11 @@ const INDEX_GROUPS: { title: string; items: { slug: string; label: string }[] }[
       { slug: "diy-coffee-table-decor-ideas", label: "Coffee table decor" },
       { slug: "easy-diy-room-decor-ideas", label: "Room decor" },
       { slug: "diy-wall-decor-ideas", label: "Wall decor" },
+      { slug: "diy-balcony-decor-ideas", label: "Balcony decor" },
+      {
+        slug: "laundry-room-organization-small-space-ideas",
+        label: "Laundry room organization",
+      },
     ],
   },
   {
@@ -137,6 +142,9 @@ const INDEX_GROUPS: { title: string; items: { slug: string; label: string }[] }[
       { slug: "diy-farmhouse-decor-ideas", label: "Farmhouse decor" },
       { slug: "diy-boho-home-decor-ideas", label: "Boho decor" },
       { slug: "diy-small-space-decor-ideas", label: "Small space decor" },
+      { slug: "diy-upcycled-furniture-ideas", label: "Upcycled furniture" },
+      { slug: "diy-thrifted-home-decor-ideas", label: "Thrifted home decor" },
+      { slug: "diy-painted-furniture-ideas", label: "Painted furniture" },
     ],
   },
   {
@@ -147,6 +155,10 @@ const INDEX_GROUPS: { title: string; items: { slug: string; label: string }[] }[
       { slug: "diy-plant-decor-ideas", label: "Plant decor" },
       { slug: "diy-photo-wall-ideas", label: "Photo walls" },
       { slug: "diy-shelf-decor-ideas", label: "Shelf decor" },
+      { slug: "diy-calendar-ideas-2027", label: "Calendar 2027" },
+      { slug: "diy-vision-board-ideas", label: "Vision boards" },
+      { slug: "paper-star-garland-ideas", label: "Paper star garlands" },
+      { slug: "heart-garland-diy-paper-ideas", label: "Heart garlands" },
     ],
   },
   {
@@ -158,6 +170,32 @@ const INDEX_GROUPS: { title: string; items: { slug: string; label: string }[] }[
         label: "Christmas living room",
       },
       { slug: "diy-wreath-ideas-for-front-door", label: "Wreaths" },
+      { slug: "diy-reindeer-craft-ideas", label: "Reindeer crafts" },
+      {
+        slug: "candy-cane-ornaments-diy-craft-ideas",
+        label: "Candy cane ornaments",
+      },
+      { slug: "diy-christmas-games-ideas", label: "Christmas games" },
+      { slug: "diy-elf-on-the-shelf-ideas", label: "Elf on the Shelf" },
+      { slug: "diy-simmer-pot-gift-ideas", label: "Simmer pot gifts" },
+      {
+        slug: "diy-hot-chocolate-station-bar-ideas",
+        label: "Hot chocolate station",
+      },
+      { slug: "diy-paper-snowflake-ideas", label: "Paper snowflakes" },
+      {
+        slug: "diy-gingerbread-house-painting-ideas",
+        label: "Gingerbread house painting",
+      },
+      {
+        slug: "new-years-balloon-garland-ideas",
+        label: "New Years balloon garlands",
+      },
+      {
+        slug: "diy-new-years-decorations-with-paper",
+        label: "New Years paper decorations",
+      },
+      { slug: "january-home-reset-ideas", label: "January home reset" },
     ],
   },
 ];
@@ -703,7 +741,7 @@ export default function Home() {
           </h2>
           <p className="mt-3 max-w-xl leading-relaxed text-white/85">
             Follow CraftyNest on Pinterest for new DIY crafts and home decor
-            ideas every week — and save your favourites from our two boards.
+            ideas every week — and save your favourites from our boards.
           </p>
           {boardTiles.length > 0 && (
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
