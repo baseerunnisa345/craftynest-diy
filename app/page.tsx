@@ -500,7 +500,7 @@ export default function Home() {
             </Link>
           </div>
           <div className="mt-6 grid gap-4 sm:gap-6 lg:grid-cols-3">
-            <div className="flex flex-col justify-between rounded-2xl bg-pine px-6 py-8 text-white shadow-sm sm:px-8">
+            <div className="flex flex-col self-start rounded-2xl bg-pine px-6 py-8 text-white shadow-sm sm:px-8">
               <div>
                 <p className="text-xs font-bold tracking-[0.2em] text-amber-200 uppercase">
                   {seasonal.guideEyebrow}
