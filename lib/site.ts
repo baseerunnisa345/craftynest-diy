@@ -90,8 +90,25 @@ export const SEASONAL_ROWS: Record<
     guideText:
       "Four lists to get your home ready for Christmas — the table, the living room, a snug bedroom, and the front door.",
   },
+  newyear: {
+    title: "New Year & January Ideas",
+    pitch:
+      "Balloon garlands and paper decorations for the party, star garlands for a cosy corner — and a calm January reset for the whole home.",
+    slugs: [
+      "new-years-balloon-garland-ideas",
+      "diy-new-years-decorations-with-paper",
+      "paper-star-garland-ideas",
+      "january-home-reset-ideas",
+    ],
+    startHereSlug: "new-years-balloon-garland-ideas",
+    startHereLabel: "Start with the balloon garland",
+    guideEyebrow: "Your guide to the New Year",
+    guideHeading: "Start with these lists",
+    guideText:
+      "Four lists for the turn of the year — the party backdrop, paper decorations on a budget, a star garland, and a fresh January reset.",
+  },
 };
-export const CURRENT_SEASON = "christmas";
+export const CURRENT_SEASON = "newyear";
 
 /** Truncate a string to `max` characters without cutting mid-word. */
 export function truncate(text: string, max: number): string {
